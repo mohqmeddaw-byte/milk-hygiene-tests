@@ -4,6 +4,48 @@ e=html.escape
 
 for q in E:
     q['a']=[x.replace('Add few amounts of Gerber H₂SO₄ carefully down the tube wall.','Add a few amounts of Gerber H₂SO₄ down the tube wall and do NOT mix.').replace('5 ml milk in a test tube, boil in a water bath.','5 ml milk in a test tube, boil in a water bath for 5 minutes.') for x in q['a']]
+
+def J(l1,l2,l3): return [l1,l2,l3]
+PRES=lambda n,x,pos,neg,pa,na:{'use':'Detect '+n,'prin':'Detect '+n+' as a preservative','proc':x,'res':[pos,neg],
+ 'judge':[[f'Normal milk has no {n}',f'My sample: {pa}',f'So adulterated by {n}: unfit for human consumption'],[f'Normal milk has no {n}',f'My sample: {na}',f'So no {n} added: fit for human consumption']],
+ 'sig':['Poisonous, carcinogenic','Affects digestion','Affects ripening']}
+CONTENT={
+'lac':{'use':'Sp. gr. of milk (no animal named: buffalo)','prin':'Sp. gr. shows added water or removed fat',
+ 'proc':['Pour milk down the wall, 250-500 ml','Lower lactometer, read L.R. and °C within 1 min','°F = °C×9/5+32; diff = °F−60 (ignore −); C.L.R. = L.R. ± 0.1×diff'],
+ 'res':['Sp. gr. = C.L.R./1000 + 1','Normal: no adulteration','Lower: water. Higher: partial skimming'],
+ 'judge':[['Legal sp. gr. of … milk is …','But my sample sp. gr. is …','So my sample is normal / watered / partially skimmed']],
+ 'sig':['Sp. gr. of milk','Detects added water','Detects fat removal']},
+'ger':{'use':'Fat % of milk','prin':'Centrifuge: fat goes toward the centre',
+ 'proc':['10 ml H₂SO₄ + 1 ml amyl alcohol + 11 ml milk','Dry mouth, cork, mix (dark brown)','Centrifuge 1500 r.p.m., 3 min (incomplete: 75 °C bath, again)'],
+ 'res':['Pale-yellow fat column in the pointed end','Fat % = …'],
+ 'judge':[['Legal fat % of … milk is …','But my sample fat % is …','So partially skimmed'],['Legal fat % of … milk is …','But my sample fat % is …','So normal']],
+ 'sig':['Fat % of milk','Detects partial skimming']},
+'snf':{'use':'SNF % of milk','prin':'SNF = total solids − fat',
+ 'proc':['C.L.R. by lactometer, fat % by Gerber','T.S. = Fat×1.2 + C.L.R./4 + 0.25 (cow 0.14)','SNF = T.S. − Fat'],
+ 'res':['C.L.R. = …, Fat % = …','T.S. % = …','SNF % = …'],
+ 'judge':[['Legal fat 5.5%, SNF 8.75% (buffalo)','But my sample: fat 3%, SNF 5.825%','So water added + partial skimming'],['Legal fat 5.5%, SNF 8.75% (buffalo)','But my sample: fat 3%, SNF 10.62%','So partial skimming only']],
+ 'sig':['SNF %','Detects added water','Detects partial skimming'],
+ 'extra':['Worked examples',['Ex.1: 15 °C, L.R. 20 → 59 °F, diff 1, C.L.R. 19.9','T.S. = 3×1.2 + 19.9/4 + 0.25 = 8.825; SNF = 5.825','Ex.2: 27 °C, L.R. 37 → 80.6 °F, diff 20.6, C.L.R. 39.06','T.S. = 3×1.2 + 39.06/4 + 0.25 = 13.62; SNF = 10.62']]},
+'for':PRES('formalin',['5 ml milk + 5 ml D.W, mix','+ 2 drops FeCl₃, mix','Gerber H₂SO₄ down the wall, do not mix'],'Violet ring = formalin','Yellow/orange ring = none','violet ring','yellow or orange ring'),
+'sal':PRES('salicylic acid',['5 ml milk','+ 2 drops FeCl₃ (yellow)','Mix'],'Purple = salicylic acid','No change (yellow) = none','purple colour','no change (yellow)'),
+'bor':PRES('boric acid',['10 ml milk + 2 drops ph.ph','4% NaOH drop by drop to faint pink','+ equal glycerin-water mixture'],'Pink disappears = boric acid','Pink persists = none','pink disappears','pink persists'),
+'h2o':PRES('H₂O₂',['2 ml milk + 2 ml 1% HCl','+ 2 ml 10% KI, mix','+ few drops 0.5% hot potato starch'],'Blue on surface = H₂O₂','No change = none','blue colour on surface','no change in colour'),
+'tit':{'use':'Acidity and keeping quality','prin':'Titrate the acid with NaOH to pink',
+ 'proc':['10 ml milk + ph.ph in a flask','Titrate with N/10 NaOH, swirl','Stop at first persistent faint pink; read R'],
+ 'res':['A % = R/10 % L.A.'],
+ 'judge':[['Legal A% of fresh milk 0.12-0.16 (0.14) L.A.','But my sample is … L.A.','So soured: unfit for consumption and heat treatment'],['Legal A% of fresh milk 0.12-0.16 (0.14) L.A.','But my sample is … L.A.','So normal: fit for consumption and heat treatment']],
+ 'sig':['Sanitary quality test','Keeping quality test']},
+'apt':{'use':'Quick acidity check (0.21% L.A.)','prin':'Acid % and keeping quality',
+ 'proc':['2 ml milk','+ 2 ml ethyl alcohol 68%','Mix well'],
+ 'res':['Fine precipitate on wall = +ve','No precipitate = −ve'],
+ 'judge':[['Legal A% of fresh milk < 0.21% L.A.','But my sample reached 0.21% L.A.','So soured: unfit for consumption, may be used in yoghurt'],['Legal A% of fresh milk < 0.21% L.A.',"But my sample hasn't reached 0.21%",'So normal: fit for consumption and heat treatment']],
+ 'sig':['Sanitary and keeping quality','0.21% L.A.: S. agalactiae mastitis','Colostrum, sweet curdling']},
+'cob':{'use':'Quick acidity check (0.23% L.A.)','prin':'Acid % and keeping quality',
+ 'proc':['5 ml milk in a test tube','Boil in water bath, 5 min'],
+ 'res':['Clot in one mass = +ve','No clot particles = −ve'],
+ 'judge':[['Legal A% of fresh milk < 0.23% L.A.','But my sample reached 0.23% L.A.','So soured: unfit for consumption and heat treatment'],['Legal A% of fresh milk < 0.23% L.A.',"But my sample hasn't reached 0.23%",'So normal: fit for consumption and heat treatment']],
+ 'sig':['Sanitary and keeping quality','Detects 0.23% L.A.']}}
+
 TB={x['key']:x for x in T}
 def ins(t,field,idx,txt): t[field].insert(idx,txt)
 # ---- lactometer
@@ -71,47 +113,13 @@ os.makedirs('test',exist_ok=True)
 open('index.html','w').write(page('Milk hygiene — practical tests',home))
 def blk(h,inner,cls=''): return f'<section class="blk {cls}"><h3>{h}</h3>{inner}</section>'
 for i,t in enumerate(T):
-    k=t['key']
-    PR={'lac':['Determination of specific gravity of milk.','Detect adulteration by addition of water.','Detect adulteration by removal of fat (partial skimming).'],
-     'ger':['Depends on centrifugal force: when a liquid of two portions is swung together in the same tube,','the heavier portion goes far away from the revolving centre,','the lighter portion (fat) goes toward the revolving centre.'],
-     'snf':['Determination of S.N.F of the given milk sample.'],
-     'tit':['Determination of titratable acidity by the standard method.'],
-     'apt':['Determination of acid % in a milk sample, and the sanitary and keeping quality of milk.'],
-     'cob':['Determination of acid % in a milk sample, and the sanitary and keeping quality of milk.']}
-    CH=['Poisonous and carcinogenic.','Interfere with the normal process of digestion.','Interfere with the ripening process of milk, producing products of inferior quality.','Promote carelessness and uncleanliness.']
-    SG={'lac':['As the principle: specific gravity of milk, and detection of adulteration by water or by removal of fat.'],
-     'ger':['Determining fat % in a milk sample.','Detecting adulteration by partial skimming.'],
-     'snf':['Determination of S.N.F of the given milk sample.','Detection of adulteration of milk by addition of water and/or partial skimming.'],
-     'for':CH,'sal':CH,'bor':CH,'h2o':CH,
-     'tit':['Sanitary and keeping quality test.','Determine the titratable acidity of milk.'],
-     'apt':['Sanitary and keeping quality test.','Acidity of milk reaches 0.21% lactic acid in: mastitic milk caused by S. agalactiae, colostrum, sweet curdling.'],
-     'cob':['Sanitary and keeping quality test.','Detect if milk acidity reaches 0.23% lactic acid.']}
-    pr=PR.get(k,[t['use']])
-    if k=='ger': pr=[t['principle']]
-    if t.get('extra_prin'): pr=pr+[t['extra_prin']]
-    US={'lac':'Find the specific gravity of milk and spot added water or removed fat.','ger':'Measure the fat % of milk.','snf':'Find the SNF % and spot added water and/or partial skimming.',
-     'for':'Check whether milk has formalin added as a preservative.','sal':'Check whether milk has salicylic acid added as a preservative.','bor':'Check whether milk has boric acid (borax) added as a preservative.','h2o':'Check whether milk has hydrogen peroxide added as a preservative.',
-     'tit':'Measure how sour the milk is (titratable acidity) to judge its keeping quality.','apt':'Quick check of acidity: has the milk reached 0.21% lactic acid?','cob':'Quick check of acidity: has the milk reached 0.23% lactic acid?'}
-    b=blk('Use',f'<p>{e(US[k])}</p>')
-    b+=blk('Principle','<ul>'+''.join(f'<li>{e(x)}</li>' for x in pr)+'</ul>')
-    if t.get('procedure'): b+=blk('Procedure','<ol>'+''.join(f'<li>{e(x)}</li>' for x in t['procedure'])+'</ol>')
-    if t.get('result'): b+=blk('Result','<ul>'+''.join(f'<li>{e(x)}</li>' for x in t['result'])+'</ul>')
-    if k=='snf':
-        for ex in t['examples']:
-            b+=blk('Worked example: '+e(ex['title']),'<ol>'+''.join(f'<li>{e(l)}</li>' for l in ex['lines'])+'</ol>','wide')
-        j=''.join('<div class="br"><p class="l1">'+e(ex['title'].split(' — ')[0])+'</p>'+''.join(f'<p class="{"fin" if n==len(ex["judge"])-1 else ""}">{e(l)}</p>' for n,l in enumerate(ex['judge']))+'</div>' for ex in t['examples'])
-        b+=blk('Judgement',j,'wide')
-    elif t.get('judge'):
-        j=''
-        for br in t['judge']:
-            j+='<div class="br">'+''.join(f'<p class="{"l1" if kk==0 else ("fin" if kk==len(br)-1 else "")}">{e(l)}</p>' for kk,l in enumerate(br))+'</div>'
-        b+=blk('Judgement',j,'wide')
-    b+=blk('Significance','<ul>'+''.join(f'<li>{e(x)}</li>' for x in SG[k]+t.get('sig_extra',[]))+'</ul>','wide')
-    if t.get('notes'): b+=blk('Notes','<ul>'+''.join(f'<li>{e(x)}</li>' for x in t['notes'])+'</ul>','wide')
-    if t.get('table'): b+=blk('Normal values (second sheet, p.12)','<div class="tw"><table><tr><th></th><th>Cow</th><th>Buffalo</th><th>Sheep</th><th>Goat</th><th>Camel</th></tr><tr><td>Sp. gr.</td><td>1.032</td><td>1.034</td><td>1.039</td><td>1.028</td><td>1.030</td></tr><tr><td>Fat %</td><td>3</td><td>5.5</td><td>4</td><td>2.5</td><td>-</td></tr><tr><td>T.S %</td><td>8.5</td><td>8.75</td><td>9</td><td>7.5</td><td>-</td></tr></table></div><p style="margin-top:10px">Sp. gr. of water = 1 at 4 °C. Milk is more than 1. Milk serum = 1.026. A dash means the sheet leaves it blank.</p>','wide')
-    for ex in ([] if k=='snf' else t.get('examples',[])):
-        b+=blk('Worked example: '+e(ex['title']),'<ol>'+''.join(f'<li>{e(l)}</li>' for l in ex['lines'])+'</ol>'+''.join(f'<p class="fin">{e(l)}</p>' for l in ex['judge']),'wide')
-    if k=='lac' and t.get('note'): b+=f'<p class="note">{e(t["note"])}</p>'
+    k=t['key']; C=CONTENT[k]
+    def ul(xs,tag='ul'): return f'<{tag}>'+''.join(f'<li>{e(x)}</li>' for x in xs)+f'</{tag}>'
+    b=blk('Use',f'<p>{e(C["use"])}</p>')+blk('Principle',f'<p>{e(C["prin"])}</p>')+blk('Procedure',ul(C['proc'],'ol'))+blk('Result',ul(C['res']))
+    j=''.join('<div class="br">'+''.join(f'<p class="{"l1" if n==0 else ("fin" if n==2 else "")}">{e(l)}</p>' for n,l in enumerate(br))+'</div>' for br in C['judge'])
+    b+=blk('Judgement',j,'wide')+blk('Significance',ul(C['sig']),'wide')
+    if C.get('extra'): b+=blk(C['extra'][0],ul(C['extra'][1]),'wide')
+    if k=='lac': b+=blk('Normal values (second sheet)','<div class="tw"><table><tr><th></th><th>Cow</th><th>Buffalo</th><th>Sheep</th><th>Goat</th><th>Camel</th></tr><tr><td>Sp. gr.</td><td>1.032</td><td>1.034</td><td>1.039</td><td>1.028</td><td>1.030</td></tr><tr><td>Fat %</td><td>3</td><td>5.5</td><td>4</td><td>2.5</td><td>-</td></tr><tr><td>T.S %</td><td>8.5</td><td>8.75</td><td>9</td><td>7.5</td><td>-</td></tr></table></div>','wide')
     pv=T[i-1] if i>0 else None; nx=T[i+1] if i<len(T)-1 else None
     nav='<div class="pn">'+(f'<a href="{pv["key"]}.html"><small>&larr; Previous</small><b>{e(pv["name"])}</b></a>' if pv else '<span></span>')+(f'<a class="r" href="{nx["key"]}.html"><small>Next &rarr;</small><b>{e(nx["name"])}</b></a>' if nx else '<a class="r" href="../exam.html"><small>Next &rarr;</small><b>Exam questions</b></a>')+'</div><p class="back"><a href="../index.html">&#8962; Back to all tests</a></p>'
     body=f'''<main class="wrap tp"><div class="eyebrow">Test {t['num']} of {len(T)}</div><h1 class="th1">{e(t['name'])}</h1><p class="sub">{e(t.get('sub',''))}</p>

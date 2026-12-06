@@ -1,23 +1,26 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><title>Visits</title>
 <style>
 :root{--bg:#0a1020;--s1:#101a2e;--ln:#ffffff1a;--tx:#e8edf7;--mu:#94a2bd;--ac:#f0b86e}
-*{box-sizing:border-box}html,body{height:100%}body{margin:0;background:radial-gradient(120% 80% at 50% 0%,#12203a 0%,var(--bg) 60%);color:var(--tx);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px}
-.card{width:100%;max-width:360px;text-align:center;background:linear-gradient(180deg,var(--s1),#0d1526);border:1px solid var(--ln);border-radius:22px;padding:38px 24px 30px;box-shadow:0 30px 60px -40px #000}
-.eye{width:38px;height:38px;margin:0 auto 18px;display:block;color:var(--ac)}
-.eye path{stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.eye circle{fill:currentColor}
-.n{font-size:64px;line-height:1;font-weight:800;letter-spacing:-.02em;color:var(--ac);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(120% 80% at 50% 0%,#12203a 0%,var(--bg) 60%);color:var(--tx);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:26px 18px 44px}
+.wrap{max-width:380px;margin:0 auto}
+.top{text-align:center;background:linear-gradient(180deg,var(--s1),#0d1526);border:1px solid var(--ln);border-radius:22px;padding:32px 20px 26px;box-shadow:0 30px 60px -40px #000}
+.eye{width:36px;height:36px;margin:0 auto 14px;display:block;color:var(--ac)}
+.eye path{stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}.eye circle{fill:currentColor}
+.n{font-size:60px;line-height:1;font-weight:800;color:var(--ac);font-variant-numeric:tabular-nums}
 .lb{margin:10px 0 0;color:var(--mu);font-size:14px}
-button{margin-top:26px;background:transparent;border:1px solid var(--ln);color:var(--ac);font:inherit;font-size:14px;font-weight:700;padding:11px 22px;border-radius:999px;cursor:pointer}
-button:active{transform:scale(.97)}
-</style></head><body>
-<div class="card">
+h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);margin:26px 0 10px}
+.box{background:var(--s1);border:1px solid var(--ln);border-radius:16px;padding:6px 16px}
+.r{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--ln);font-size:15px}
+.r:last-child{border-bottom:0}.r b{color:var(--ac);font-variant-numeric:tabular-nums}
+.empty{color:var(--mu);font-size:14px;padding:10px 0;margin:0}
+.up{text-align:center;color:var(--mu);font-size:12.5px;margin-top:22px}
+</style></head><body><div class="wrap">
+<div class="top">
 <svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3.2"/></svg>
-<div class="n" id="n">&#8212;</div>
-<p class="lb">People who opened the link</p>
-<button id="r" type="button">Refresh</button>
+<div class="n">18</div><p class="lb">People who opened the link</p>
 </div>
-<script>
-function load(){fetch('https://abacus.jasoncameron.dev/get/milkhyg-3df2e6539b8c/people',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var v=j&&typeof j.value==='number'?j.value:0;document.getElementById('n').textContent=v;}).catch(function(){});}
-document.getElementById('r').addEventListener('click',load);load();
-</script></body></html>
+<h2>Country</h2><div class="box"><div class="r"><span>Egypt</span><b>36</b></div></div>
+<h2>Device</h2><div class="box"><div class="r"><span>Android</span><b>28</b></div><div class="r"><span>Windows</span><b>5</b></div><div class="r"><span>iOS</span><b>2</b></div><div class="r"><span>Linux</span><b>1</b></div></div>
+<h2>Browser</h2><div class="box"><div class="r"><span>Chrome</span><b>34</b></div><div class="r"><span>Safari</span><b>2</b></div></div>
+<p class="up">Last updated 06 Dec 2026, 22:33 (Cairo). Counts are visits, not people.</p>
+</div></body></html>

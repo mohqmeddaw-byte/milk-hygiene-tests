@@ -104,8 +104,12 @@ def script(key):
     u=_b64('https://abacus.jasoncameron.dev/hit/'+NS+'/paf623994')
     return ('<script data-goatcounter="https://milkhygiene.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>'
             +"<script>(function(){try{addEventListener('load',function(){try{"
-            "var c=function(){try{fetch(atob('"+u+"'),{mode:'cors',cache:'no-store',keepalive:true}).catch(function(){});}catch(e){}};"
-            "try{var s=window.localStorage;if(s.getItem('mh_seen'))return;s.setItem('mh_seen','1');if(s.getItem('mh_seen')!=='1')throw 0;c();return;}catch(e){}"
+            "var c=function(){try{fetch(atob('"+u+"'),{mode:'cors',cache:'no-store',keepalive:true}).catch(function(){});}catch(e){}"
+            "try{fetch('https://ipwho.is/',{cache:'no-store'}).then(function(r){return r.json()}).then(function(g){"
+            "if(!g||!g.city)return;var s=g.city.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');if(!s)return;"
+            "fetch('https://milkhygiene.goatcounter.com/count?p=%2Fcity%2F'+s+'&t='+encodeURIComponent(g.city),{mode:'no-cors',cache:'no-store'}).catch(function(){});"
+            "}).catch(function(){});}catch(e){}};"
+            "try{var st=window.localStorage;if(st.getItem('mh_seen'))return;st.setItem('mh_seen','1');if(st.getItem('mh_seen')!=='1')throw 0;c();return;}catch(e){}"
             "try{if(document.cookie.indexOf('mh_seen=1')>=0)return;document.cookie='mh_seen=1;max-age=63072000;path=/;SameSite=Lax';"
             "if(document.cookie.indexOf('mh_seen=1')<0)return;c();}catch(e){}"
             "}catch(e){}});}catch(e){}})();</script>")

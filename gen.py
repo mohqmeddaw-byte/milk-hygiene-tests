@@ -113,18 +113,31 @@ os.makedirs('test',exist_ok=True)
 open('index.html','w').write(page('Milk hygiene — practical tests',home))
 def blk(h,inner,cls=''): return f'<section class="blk {cls}"><h3>{h}</h3>{inner}</section>'
 for i,t in enumerate(T):
-    k=t['key']; C=CONTENT[k]
+    k=t['key']; C=CONTENT[k]; OLD=json.load(open('old_blocks.json'))[k]
     def ul(xs,tag='ul'): return f'<{tag}>'+''.join(f'<li>{e(x)}</li>' for x in xs)+f'</{tag}>'
-    b=blk('Use',f'<p>{e(C["use"])}</p>')+blk('Principle',f'<p>{e(C["prin"])}</p>')+blk('Procedure',ul(C['proc'],'ol'))+blk('Result',ul(C['res']))
-    j=''.join('<div class="br">'+''.join(f'<p class="{"l1" if n==0 else ("fin" if n==2 else "")}">{e(l)}</p>' for n,l in enumerate(br))+'</div>' for br in C['judge'])
-    b+=blk('Judgement',j,'wide')+blk('Significance',ul(C['sig']),'wide')
-    if C.get('extra'): b+=blk(C['extra'][0],ul(C['extra'][1]),'wide')
-    if k=='lac': b+=blk('Normal values (second sheet)','<div class="tw"><table><tr><th></th><th>Cow</th><th>Buffalo</th><th>Sheep</th><th>Goat</th><th>Camel</th></tr><tr><td>Sp. gr.</td><td>1.032</td><td>1.034</td><td>1.039</td><td>1.028</td><td>1.030</td></tr><tr><td>Fat %</td><td>3</td><td>5.5</td><td>4</td><td>2.5</td><td>-</td></tr><tr><td>T.S %</td><td>8.5</td><td>8.75</td><td>9</td><td>7.5</td><td>-</td></tr></table></div>','wide')
+    def judge_html(): return ''.join('<div class="br">'+''.join(f'<p class="{"l1" if n==0 else ("fin" if n==2 else "")}">{e(l)}</p>' for n,l in enumerate(br))+'</div>' for br in C['judge'])
+    short={'Use':f'<p>{e(C["use"])}</p>','Principle':f'<p>{e(C["prin"])}</p>','Procedure':ul(C['proc'],'ol'),'Result':ul(C['res']),'Judgement':judge_html(),'Significance':ul(C['sig'])}
+    if C.get('extra'): short['Result']+='<h5>'+e(C['extra'][0])+'</h5>'+ul(C['extra'][1])
+    full={n:[] for n in short}
+    for title,inner in OLD.items():
+        if title in short: full[title].append(('', inner))
+        elif title=='Notes': full['Procedure'].append(('Notes',inner))
+        elif title.startswith('Worked example'): full['Result'].append((title,inner))
+        elif title.startswith('Normal values'): full['Judgement'].append(('Normal values (second sheet)',inner))
+    b=''
+    for n in ['Use','Principle','Procedure','Result','Judgement','Significance']:
+        body=short[n]
+        fl=[(h,x) for h,x in full[n] if not (h=='' and x.replace(' ','')==short[n].replace(' ',''))]
+        # old same-title block carries the long sheet wording; show it unless identical
+        if fl:
+            body+='<div class="full"><h4>Full sheet wording</h4>'+''.join((f'<h5>{e(h)}</h5>' if h else '')+x for h,x in fl)+'</div>'
+        b+=f'<details class="acc"><summary><span>{n}</span><i></i></summary><div class="accb">{body}</div></details>'
+    b='<div class="acctop"><button type="button" class="oa" onclick="var d=document.querySelectorAll(\'details.acc\'),o=this.dataset.o!==\'1\';d.forEach(function(x){x.open=o});this.dataset.o=o?\'1\':\'0\';this.textContent=o?\'اقفل الكل · Close all\':\'افتح الكل · Open all\'">افتح الكل · Open all</button></div>'+b
     pv=T[i-1] if i>0 else None; nx=T[i+1] if i<len(T)-1 else None
     nav='<div class="pn">'+(f'<a href="{pv["key"]}.html"><small>&larr; Previous</small><b>{e(pv["name"])}</b></a>' if pv else '<span></span>')+(f'<a class="r" href="{nx["key"]}.html"><small>Next &rarr;</small><b>{e(nx["name"])}</b></a>' if nx else '<a class="r" href="../exam.html"><small>Next &rarr;</small><b>Exam questions</b></a>')+'</div><p class="back"><a href="../index.html">&#8962; Back to all tests</a></p>'
     body=f'''<main class="wrap tp"><div class="eyebrow">Test {t['num']} of {len(T)}</div><h1 class="th1">{e(t['name'])}</h1><p class="sub">{e(t.get('sub',''))}</p>
 <div class="player"><video controls playsinline preload="metadata" poster="../poster/{t['key']}.jpg" src="../video/{t['key']}.mp4?v=2"></video><button class="fsb" onclick="var v=this.previousElementSibling;(v.requestFullscreen||v.webkitEnterFullscreen).call(v)">Fullscreen</button></div>
-<div class="blks">{b}</div>{nav}</main>'''
+<div class="accwrap">{b}</div>{nav}</main>'''
     hdr=f'<a class="brand" href="../index.html"><span class="mark">M</span></a><div class="crumb"><small>Test {t["num"]}</small><b>{e(t["name"])}</b></div>'
     open(f'test/{t["key"]}.html','w').write(page(t['name']+' — Milk hygiene',body,1,hdr))
 q=''.join(f'<article class="blk q"><h3>Question {i+1}</h3><h2>{e(x["q"])}</h2><ol>'+''.join(f'<li>{e(s)}</li>' for s in x['a'])+'</ol></article>' for i,x in enumerate(E))

@@ -102,7 +102,8 @@ NS='milkhyg-3df2e6539b8c'
 def _b64(x): return base64.b64encode(x.encode()).decode()
 def script(key):
     u=_b64('https://abacus.jasoncameron.dev/hit/'+NS+'/people')
-    return ("<script>(function(){try{addEventListener('load',function(){try{"
+    return ('<script data-goatcounter="https://milkhygiene.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>'
+            +"<script>(function(){try{addEventListener('load',function(){try{"
             "var c=function(){try{fetch(atob('"+u+"'),{mode:'cors',cache:'no-store',keepalive:true}).catch(function(){});}catch(e){}};"
             "try{var s=window.localStorage;if(s.getItem('mh_seen'))return;s.setItem('mh_seen','1');if(s.getItem('mh_seen')!=='1')throw 0;c();return;}catch(e){}"
             "try{if(document.cookie.indexOf('mh_seen=1')>=0)return;document.cookie='mh_seen=1;max-age=63072000;path=/;SameSite=Lax';"

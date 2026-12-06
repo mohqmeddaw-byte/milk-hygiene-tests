@@ -17,18 +17,34 @@ os.makedirs('test',exist_ok=True)
 open('index.html','w').write(page('Milk hygiene — practical tests',home))
 def blk(h,inner,cls=''): return f'<section class="blk {cls}"><h3>{h}</h3>{inner}</section>'
 for i,t in enumerate(T):
-    b=blk('Use',f'<p>{e(t["use"])}</p>')
-    if t.get('procedure'): b+=blk('Procedure','<ol>'+''.join(f'<li>{e(s)}</li>' for s in t['procedure'])+'</ol>')
-    if t.get('result'): b+=blk('Result','<ul>'+''.join(f'<li>{e(s)}</li>' for s in t['result'])+'</ul>')
+    k=t['key']
+    PR={'lac':['Determination of specific gravity of milk.','Detect adulteration by addition of water.','Detect adulteration by removal of fat (partial skimming).'],
+     'ger':['Depends on centrifugal force: when a liquid of two portions is swung together in the same tube,','the heavier portion goes far away from the revolving centre,','the lighter portion (fat) goes toward the revolving centre.'],
+     'snf':['Determination of S.N.F of the given milk sample.'],
+     'tit':['Determination of titratable acidity by the standard method.'],
+     'apt':['Determination of acid % in a milk sample, and the sanitary and keeping quality of milk.'],
+     'cob':['Determination of acid % in a milk sample, and the sanitary and keeping quality of milk.']}
+    CH=['Poisonous and carcinogenic.','Interfere with the normal process of digestion.','Interfere with the ripening process of milk, producing products of inferior quality.','Promote carelessness and uncleanliness.']
+    SG={'lac':['As the principle: specific gravity of milk, and detection of adulteration by water or by removal of fat.'],
+     'ger':['Determining fat % in a milk sample.','Detecting adulteration by partial skimming.'],
+     'snf':['Determination of S.N.F of the given milk sample.','Detection of adulteration of milk by addition of water and/or partial skimming.'],
+     'for':CH,'sal':CH,'bor':CH,'h2o':CH,
+     'tit':['Sanitary and keeping quality test.','Determine the titratable acidity of milk.'],
+     'apt':['Sanitary and keeping quality test.','Acidity of milk reaches 0.21% lactic acid in: mastitic milk caused by S. agalactiae, colostrum, sweet curdling.'],
+     'cob':['Sanitary and keeping quality test.','Detect if milk acidity reaches 0.23% lactic acid.']}
+    pr=PR.get(k,[t['use']])
+    b=blk('Principle','<ul>'+''.join(f'<li>{e(x)}</li>' for x in pr)+'</ul>')
+    if t.get('procedure'): b+=blk('Procedure','<ol>'+''.join(f'<li>{e(x)}</li>' for x in t['procedure'])+'</ol>')
+    if t.get('result'): b+=blk('Result','<ul>'+''.join(f'<li>{e(x)}</li>' for x in t['result'])+'</ul>')
     if t.get('judge'):
         j=''
         for br in t['judge']:
-            j+='<div class="br">'+''.join(f'<p class="{"l1" if k==0 else ("fin" if k==len(br)-1 else "")}">{e(l)}</p>' for k,l in enumerate(br))+'</div>'
+            j+='<div class="br">'+''.join(f'<p class="{"l1" if kk==0 else ("fin" if kk==len(br)-1 else "")}">{e(l)}</p>' for kk,l in enumerate(br))+'</div>'
         b+=blk('Judgement',j,'wide')
-    if t.get('principle'): b+=blk('Principle',f'<p>{e(t["principle"])}</p>','wide')
+    b+=blk('Significance','<ul>'+''.join(f'<li>{e(x)}</li>' for x in SG[k])+'</ul>','wide')
     for ex in t.get('examples',[]):
-        b+=blk(e(ex['title']),'<ol>'+''.join(f'<li>{e(l)}</li>' for l in ex['lines'])+'</ol>'+''.join(f'<p class="fin">{e(l)}</p>' for l in ex['judge']),'wide')
-    if t.get('note'): b+=f'<p class="note">{e(t["note"])}</p>'
+        b+=blk('Worked example: '+e(ex['title']),'<ol>'+''.join(f'<li>{e(l)}</li>' for l in ex['lines'])+'</ol>'+''.join(f'<p class="fin">{e(l)}</p>' for l in ex['judge']),'wide')
+    if k=='lac' and t.get('note'): b+=f'<p class="note">{e(t["note"])}</p>'
     pv=T[i-1] if i>0 else None; nx=T[i+1] if i<len(T)-1 else None
     nav='<div class="pn">'+(f'<a href="{pv["key"]}.html"><small>&larr; Previous</small><b>{e(pv["name"])}</b></a>' if pv else '<span></span>')+(f'<a class="r" href="{nx["key"]}.html"><small>Next &rarr;</small><b>{e(nx["name"])}</b></a>' if nx else '<a class="r" href="../exam.html"><small>Next &rarr;</small><b>Exam questions</b></a>')+'</div><p class="back"><a href="../index.html">&#8962; Back to all tests</a></p>'
     body=f'''<main class="wrap tp"><div class="eyebrow">Test {t['num']} of {len(T)}</div><h1 class="th1">{e(t['name'])}</h1><p class="sub">{e(t.get('sub',''))}</p>

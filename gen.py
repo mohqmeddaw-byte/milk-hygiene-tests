@@ -36,13 +36,18 @@ for i,t in enumerate(T):
     b=blk('Principle','<ul>'+''.join(f'<li>{e(x)}</li>' for x in pr)+'</ul>')
     if t.get('procedure'): b+=blk('Procedure','<ol>'+''.join(f'<li>{e(x)}</li>' for x in t['procedure'])+'</ol>')
     if t.get('result'): b+=blk('Result','<ul>'+''.join(f'<li>{e(x)}</li>' for x in t['result'])+'</ul>')
-    if t.get('judge'):
+    if k=='snf':
+        for ex in t['examples']:
+            b+=blk('Worked example: '+e(ex['title']),'<ol>'+''.join(f'<li>{e(l)}</li>' for l in ex['lines'])+'</ol>','wide')
+        j=''.join('<div class="br"><p class="l1">'+e(ex['title'].split(' — ')[0])+'</p>'+''.join(f'<p class="{"fin" if n==len(ex["judge"])-1 else ""}">{e(l)}</p>' for n,l in enumerate(ex['judge']))+'</div>' for ex in t['examples'])
+        b+=blk('Judgement',j,'wide')
+    elif t.get('judge'):
         j=''
         for br in t['judge']:
             j+='<div class="br">'+''.join(f'<p class="{"l1" if kk==0 else ("fin" if kk==len(br)-1 else "")}">{e(l)}</p>' for kk,l in enumerate(br))+'</div>'
         b+=blk('Judgement',j,'wide')
     b+=blk('Significance','<ul>'+''.join(f'<li>{e(x)}</li>' for x in SG[k])+'</ul>','wide')
-    for ex in t.get('examples',[]):
+    for ex in ([] if k=='snf' else t.get('examples',[])):
         b+=blk('Worked example: '+e(ex['title']),'<ol>'+''.join(f'<li>{e(l)}</li>' for l in ex['lines'])+'</ol>'+''.join(f'<p class="fin">{e(l)}</p>' for l in ex['judge']),'wide')
     if k=='lac' and t.get('note'): b+=f'<p class="note">{e(t["note"])}</p>'
     pv=T[i-1] if i>0 else None; nx=T[i+1] if i<len(T)-1 else None

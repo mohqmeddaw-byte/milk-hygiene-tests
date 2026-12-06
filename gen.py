@@ -33,7 +33,11 @@ for i,t in enumerate(T):
      'apt':['Sanitary and keeping quality test.','Acidity of milk reaches 0.21% lactic acid in: mastitic milk caused by S. agalactiae, colostrum, sweet curdling.'],
      'cob':['Sanitary and keeping quality test.','Detect if milk acidity reaches 0.23% lactic acid.']}
     pr=PR.get(k,[t['use']])
-    b=blk('Principle','<ul>'+''.join(f'<li>{e(x)}</li>' for x in pr)+'</ul>')
+    US={'lac':'Find the specific gravity of milk and spot added water or removed fat.','ger':'Measure the fat % of milk.','snf':'Find the SNF % and spot added water and/or partial skimming.',
+     'for':'Check whether milk has formalin added as a preservative.','sal':'Check whether milk has salicylic acid added as a preservative.','bor':'Check whether milk has boric acid (borax) added as a preservative.','h2o':'Check whether milk has hydrogen peroxide added as a preservative.',
+     'tit':'Measure how sour the milk is (titratable acidity) to judge its keeping quality.','apt':'Quick check of acidity: has the milk reached 0.21% lactic acid?','cob':'Quick check of acidity: has the milk reached 0.23% lactic acid?'}
+    b=blk('Use',f'<p>{e(US[k])}</p>')
+    b+=blk('Principle','<ul>'+''.join(f'<li>{e(x)}</li>' for x in pr)+'</ul>')
     if t.get('procedure'): b+=blk('Procedure','<ol>'+''.join(f'<li>{e(x)}</li>' for x in t['procedure'])+'</ol>')
     if t.get('result'): b+=blk('Result','<ul>'+''.join(f'<li>{e(x)}</li>' for x in t['result'])+'</ul>')
     if k=='snf':

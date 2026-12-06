@@ -126,11 +126,8 @@ for i,t in enumerate(T):
         elif title.startswith('Normal values'): full['Judgement'].append(('Normal values (second sheet)',inner))
     b=''
     for n in ['Use','Principle','Procedure','Result','Judgement','Significance']:
-        body=short[n]
-        fl=[(h,x) for h,x in full[n] if not (h=='' and x.replace(' ','')==short[n].replace(' ',''))]
-        # old same-title block carries the long sheet wording; show it unless identical
-        if fl:
-            body+='<div class="full"><h4>Full sheet wording</h4>'+''.join((f'<h5>{e(h)}</h5>' if h else '')+x for h,x in fl)+'</div>'
+        body=''.join((f'<h5>{e(h)}</h5>' if h else '')+x for h,x in full[n])
+        if n=='Judgement' and k=='lac': body+='<p class="note">'+e(TB['lac']['note'])+'</p>'
         b+=f'<details class="acc"><summary><span>{n}</span><i></i></summary><div class="accb">{body}</div></details>'
     b='<div class="acctop"><button type="button" class="oa" onclick="var d=document.querySelectorAll(\'details.acc\'),o=this.dataset.o!==\'1\';d.forEach(function(x){x.open=o});this.dataset.o=o?\'1\':\'0\';this.textContent=o?\'اقفل الكل · Close all\':\'افتح الكل · Open all\'">افتح الكل · Open all</button></div>'+b
     pv=T[i-1] if i>0 else None; nx=T[i+1] if i<len(T)-1 else None

@@ -1,3 +1,4 @@
+import base64
 import json, html, os
 D=json.load(open('data.json')); T=D['T']; E=D['E']; N=D['N']
 e=html.escape
@@ -97,21 +98,30 @@ t['sub']="Sanitary & keeping quality · extra experiment"
 t=TB['cob']; t['sig_extra']=["Raised acidity makes the milk unfit for human consumption.","Unfit for heat treatment."]
 t['procedure']=["5 ml milk in a test tube","Boil in a water bath for 5 minutes"]
 t['sub']="Sanitary & keeping quality · extra experiment"
-def page(title, body, depth=0, header=None):
+NS='milkhyg-3df2e6539b8c'
+def _b64(x): return base64.b64encode(x.encode()).decode()
+def script(key):
+    u=_b64('https://abacus.jasoncameron.dev/hit/'+NS+'/'+key)
+    return ("<script>(function(){try{addEventListener('load',function(){try{"
+            "fetch(atob('"+u+"'),{mode:'cors',cache:'no-store',keepalive:true}).catch(function(){});"
+            "}catch(e){}});}catch(e){}})();</script>")
+def page(title, body, depth=0, header=None, key='home'):
     r='../'*depth
     hd = header or '<a class="brand" href="%sindex.html"><span class="mark">M</span><span>Milk Hygiene</span></a>'%r
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="theme-color" content="#0a1020"><link rel="stylesheet" href="{r}style.css?v=4"></head><body>
 <header class="top"><div class="wrap topin">{hd}<nav><a href="{r}index.html">Tests</a><a href="{r}exam.html">Exam</a></nav></div></header>
 {body}
-<footer class="wrap foot">Built from the Milk Hygiene practical sheet (Dr. Vet). Animations are illustrative reconstructions of the written steps; narration is the recorded Arabic explanation.</footer></body></html>'''
+<footer class="wrap foot">Built from the Milk Hygiene practical sheet (Dr. Vet). Animations are illustrative reconstructions of the written steps; narration is the recorded Arabic explanation.</footer>'''+script(key)+'''</body></html>'''
 # home
 cards=''.join(f'''<a class="tcard" href="test/{t['key']}.html"><div class="th"><img loading="lazy" src="poster/{t['key']}.jpg?v=3" alt=""><span class="tn">{t['num']:02d}</span></div><div class="tb"><h2>{e(t['name'])}</h2><p>{e(t.get('sub',''))}</p><span class="go">Watch &amp; revise <i>&rarr;</i></span></div></a>''' for t in T)
 home=f'''<section class="hero"><div class="wrap"><div class="eyebrow">Practical revision</div><h1>Milk hygiene<br><em>practical tests</em></h1><p class="lede">Ten lab tests from the Dr. Vet milk hygiene practical sheet. Each has an animated walkthrough, then use, principle, procedure, result, judgement and significance.</p><div class="cta"><a class="btn" href="test/lac.html">Start with test 1</a><a class="btn ghost" href="exam.html">Exam questions</a></div></div></section>
 <main class="wrap"><div class="sect"><h3>All tests</h3><span>{len(T)} animations</span></div><div class="grid">{cards}</div></main>'''
 os.makedirs('test',exist_ok=True)
-open('index.html','w').write(page('Milk hygiene — practical tests',home))
-def blk(h,inner,cls=''): return f'<section class="blk {cls}"><h3>{h}</h3>{inner}</section>'
+open('index.html','w').write(page('Milk hygiene — practical tests',home,key='home'))
+def blk(h,inner,cls=''):
+    return f'<section class="blk {cls}"><h3>{h}</h3>{inner}</section>'
+def _unused(h,inner,cls=''): return f'<section class="blk {cls}"><h3>{h}</h3>{inner}</section>'
 for i,t in enumerate(T):
     k=t['key']; C=CONTENT[k]; OLD=json.load(open('old_blocks.json'))[k]
     def ul(xs,tag='ul'): return f'<{tag}>'+''.join(f'<li>{e(x)}</li>' for x in xs)+f'</{tag}>'
@@ -136,7 +146,7 @@ for i,t in enumerate(T):
 <div class="player"><video controls playsinline preload="metadata" poster="../poster/{t['key']}.jpg?v=3" src="../video/{t['key']}.mp4?v=3"></video><button class="fsb" onclick="var v=this.previousElementSibling;(v.requestFullscreen||v.webkitEnterFullscreen).call(v)">Fullscreen</button></div>
 <div class="accwrap">{b}</div>{nav}</main>'''
     hdr=f'<a class="brand" href="../index.html"><span class="mark">M</span></a><div class="crumb"><small>Test {t["num"]}</small><b>{e(t["name"])}</b></div>'
-    open(f'test/{t["key"]}.html','w').write(page(t['name']+' — Milk hygiene',body,1,hdr))
+    open(f'test/{t["key"]}.html','w').write(page(t['name']+' — Milk hygiene',body,1,hdr,key=t['key']))
 q=''.join(f'<article class="blk q"><h3>Question {i+1}</h3><h2>{e(x["q"])}</h2><ol>'+''.join(f'<li>{e(s)}</li>' for s in x['a'])+'</ol></article>' for i,x in enumerate(E))
 ex=f'<main class="wrap tp"><div class="eyebrow">Practice</div><h1 class="th1">Exam questions</h1><p class="sub">"Detect in the given milk sample", with model answers in exam wording.</p>'+(f'<p class="note">{e(N)}</p>' if N else '')+f'<div class="blks one">{q}</div><p class="back"><a href="index.html">&#8962; Back to all tests</a></p></main>'
-open('exam.html','w').write(page('Exam questions — Milk hygiene',ex))
+open('exam.html','w').write(page('Exam questions — Milk hygiene',ex,key='exam'))

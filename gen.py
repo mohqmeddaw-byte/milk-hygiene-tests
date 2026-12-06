@@ -101,7 +101,7 @@ t['sub']="Sanitary & keeping quality · extra experiment"
 NS='milkhyg-3df2e6539b8c'
 def _b64(x): return base64.b64encode(x.encode()).decode()
 def script(key):
-    u=_b64('https://abacus.jasoncameron.dev/hit/'+NS+'/people')
+    u=_b64('https://abacus.jasoncameron.dev/hit/'+NS+'/paf623994')
     return ('<script data-goatcounter="https://milkhygiene.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>'
             +"<script>(function(){try{addEventListener('load',function(){try{"
             "var c=function(){try{fetch(atob('"+u+"'),{mode:'cors',cache:'no-store',keepalive:true}).catch(function(){});}catch(e){}};"

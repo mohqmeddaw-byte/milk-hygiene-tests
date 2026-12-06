@@ -53,7 +53,7 @@ for i,t in enumerate(T):
     pv=T[i-1] if i>0 else None; nx=T[i+1] if i<len(T)-1 else None
     nav='<div class="pn">'+(f'<a href="{pv["key"]}.html"><small>&larr; Previous</small><b>{e(pv["name"])}</b></a>' if pv else '<span></span>')+(f'<a class="r" href="{nx["key"]}.html"><small>Next &rarr;</small><b>{e(nx["name"])}</b></a>' if nx else '<a class="r" href="../exam.html"><small>Next &rarr;</small><b>Exam questions</b></a>')+'</div><p class="back"><a href="../index.html">&#8962; Back to all tests</a></p>'
     body=f'''<main class="wrap tp"><div class="eyebrow">Test {t['num']} of {len(T)}</div><h1 class="th1">{e(t['name'])}</h1><p class="sub">{e(t.get('sub',''))}</p>
-<div class="player"><video controls playsinline preload="metadata" poster="../poster/{t['key']}.jpg" src="../video/{t['key']}.mp4"></video><button class="fsb" onclick="var v=this.previousElementSibling;(v.requestFullscreen||v.webkitEnterFullscreen).call(v)">Fullscreen</button></div>
+<div class="player"><video controls playsinline preload="metadata" poster="../poster/{t['key']}.jpg" src="../video/{t['key']}.mp4?v=2"></video><button class="fsb" onclick="var v=this.previousElementSibling;(v.requestFullscreen||v.webkitEnterFullscreen).call(v)">Fullscreen</button></div>
 <div class="blks">{b}</div>{nav}</main>'''
     hdr=f'<a class="brand" href="../index.html"><span class="mark">M</span></a><div class="crumb"><small>Test {t["num"]}</small><b>{e(t["name"])}</b></div>'
     open(f'test/{t["key"]}.html','w').write(page(t['name']+' — Milk hygiene',body,1,hdr))

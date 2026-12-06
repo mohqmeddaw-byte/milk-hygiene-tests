@@ -18,6 +18,7 @@ t['procedure']=["Pour the mixed milk slowly against the wall of the cylinder (25
  "Specific gravity = C.L.R./1000 + 1"]
 t['notes']=["If the question does not name an animal, take the milk as buffalo.","Exam tip from the second sheet: the drawing and its arrows matter most."]
 t['table']=True
+t['note']='The first sheet leaves the legal values blank; the second sheet gives sp. gr. per animal (table above). The judgement keeps the sheets three branches: normal, water added, partial skimming.'
 # ---- gerber
 t=TB['ger']
 t['procedure']=t['procedure'][:5]+["Centrifuge at 1500 r.p.m. for 3 minutes: the fat is found in the pointed end of the butyrometer as a pale-yellow column"]+t['procedure'][5:]
